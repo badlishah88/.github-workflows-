@@ -1,0 +1,39 @@
+name: MLOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  train-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.11
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Train model
+      run: |
+        python train.py
+
+    - name: Select best model
+      run: |
+        python select_best.py
+
+    - name: Build Docker
+      run: |
+        docker build -t loan-api .
+
+    - name: Deploy to EC2
+      run: |
+        echo "Deploy step nanti kita buat"
